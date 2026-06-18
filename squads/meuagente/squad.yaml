@@ -1,0 +1,35 @@
+name: meuagente
+version: 1.0.0
+description: Squad generico criado para meuagente
+author: Felipe Maines
+license: MIT
+slashPrefix: meuagente
+
+aiox:
+  minVersion: "2.1.0"
+  type: squad
+
+components:
+  tasks:
+    - meuagente-task.md
+  agents:
+    - meuagente.md
+  workflows: []
+  checklists: []
+  templates: []
+  tools: []
+  scripts: []
+
+config:
+  extends: extend
+  coding-standards: config/coding-standards.md
+  tech-stack: config/tech-stack.md
+  source-tree: config/source-tree.md
+
+dependencies:
+  node: []
+  python: []
+  squads: []
+
+tags:
+  - custom

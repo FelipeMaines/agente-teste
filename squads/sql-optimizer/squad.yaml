@@ -1,0 +1,40 @@
+name: sql-optimizer
+version: 1.0.0
+description: SQL Server performance analysis, query optimization and index design squad
+
+author: Eduardo <seu@email.com>
+license: MIT
+slashPrefix: sql
+
+aiox:
+  minVersion: "2.1.0"
+  type: squad
+
+components:
+  agents:
+    - sql-chief.md
+    - query-analyzer.md
+    - stats-monitor.md
+    - partition-advisor.md
+  tasks:
+    - analyze-query.md
+    - design-index.md
+  checklists:
+    - query-review.md
+  data:
+    - antipatterns.yaml
+
+config:
+  extends: extend
+
+dependencies:
+  node: []
+  python: []
+  squads: []
+
+tags:
+  - sql-server
+  - performance
+  - query-optimization
+  - index-design
+  - execution-plan

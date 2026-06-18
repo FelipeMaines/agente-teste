@@ -1,0 +1,46 @@
+antipatterns:
+  - id: non-sargable-like
+    name: LIKE com wildcard à esquerda
+    pattern: "LIKE '%valor%'"
+    severity: high
+    description: Força Table Scan, não usa índice
+    fix: Usar Full-Text Search ou reorganizar o predicado
+
+  - id: implicit-conversion
+    name: Implicit Type Conversion
+    pattern: "WHERE VarcharCol = 123"
+    severity: high
+    description: >
+      Mismatch de tipo força conversão em toda a tabela,
+      invalidando o índice. Comum com CNPJ (varchar vs bigint).
+    fix: Garantir que o tipo do parâmetro bate com a coluna
+
+  - id: function-on-column
+    name: Função na coluna do WHERE
+    pattern: "WHERE YEAR(DataCriacao) = 2024"
+    severity: high
+    description: Funções na coluna esquerda tornam o predicado non-sargable
+    fix: "WHERE DataCriacao >= '2024-01-01' AND DataCriacao < '2025-01-01'"
+
+  - id: select-star
+    name: SELECT * em produção
+    pattern: "SELECT * FROM Tabela"
+    severity: medium
+    description: Traz colunas desnecessárias, impede covering index
+    fix: Listar somente as colunas necessárias
+
+  - id: key-lookup
+    name: Key Lookup
+    pattern: "Aparece no execution plan como Key Lookup"
+    severity: medium
+    description: >
+      Índice não cobre todas as colunas do SELECT,
+      forçando busca adicional no clustered index
+    fix: Adicionar colunas faltantes no INCLUDE do índice
+
+  - id: missing-join-index
+    name: JOIN sem índice na coluna de junção
+    pattern: "JOIN sem índice na FK"
+    severity: high
+    description: Força Hash Match ou Nested Loops ineficiente
+    fix: Criar índice na coluna de FK da tabela filha
